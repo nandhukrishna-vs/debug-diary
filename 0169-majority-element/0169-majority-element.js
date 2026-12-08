@@ -3,18 +3,18 @@
  * @return {number}
  */
 var majorityElement = function(nums) {
-    let frequency=new Map();
-    for(let i=0;i<nums.length;i++){
-        if(frequency.has(nums[i])){
-            frequency.set(nums[i],frequency.get(nums[i])+1);
+    let candiate=nums[0];
+    let count=1;
+    for(let i=1;i<nums.length;i++){
+        if(count===0){
+            candiate=nums[i];
+            count++
+        }
+        else if(candiate===nums[i]){
+            count++;
         }else{
-            frequency.set(nums[i],1);
+            count--;
         }
     }
-    let half=nums.length/2;
-    for(let [num,count] of frequency){
-        if(count>half){
-            return num;
-        }
-    }
+    return candiate;
 };
